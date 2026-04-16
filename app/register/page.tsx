@@ -2,7 +2,6 @@ import AuthButtons from "@/components/button/AuthButton";
 import { auth } from "@/lib/auth";
 import { redirect } from "next/navigation";
 
-
 const RegisterPage = async () => {
 
   const session = await auth();
@@ -25,7 +24,7 @@ const RegisterPage = async () => {
             </svg>
           </div>
           <span className="text-[15px] font-bold text-slate-100 tracking-tight">
-            Bio<span className="text-indigo-400">Seq</span>
+            Stack<span className="text-indigo-400">Bio</span>
           </span>
         </div>
 

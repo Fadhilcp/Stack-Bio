@@ -1,0 +1,1 @@
+export interface ILink { id: string; title: string; url: string; icon: string; order: number; }

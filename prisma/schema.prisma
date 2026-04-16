@@ -1,5 +1,5 @@
 generator client {
-  provider = "prisma-client-js"
+  provider   = "prisma-client-js"
   engineType = "library"
 }
 
@@ -16,11 +16,20 @@ model User {
   emailVerified DateTime?
   image         String?
 
-  username  String?  @unique
-  bio       String?  @db.Text
+  username String? @unique
+  bio      String? @db.Text
+
+  title    String?
+  company  String?
+  location String?
+  website  String?
+
   techStack String[]
 
-  links    Link[]
+  links      Link[]
+  skills     Skill[]
+  appearance Appearance?
+
   accounts Account[]
   sessions Session[]
 
@@ -28,6 +37,29 @@ model User {
   updatedAt DateTime @updatedAt
 
   @@index([username])
+}
+
+// SKILL
+model Skill {
+  id   String @id @default(cuid())
+  name String
+
+  category SkillCategory
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  order Int @default(0)
+
+  @@index([userId])
+}
+
+enum SkillCategory {
+  LANGUAGE
+  FRAMEWORK
+  TOOL
+  DATABASE
+  OTHER
 }
 
 // LINK
@@ -46,6 +78,20 @@ model Link {
 
   @@index([userId])
   @@index([userId, order])
+}
+
+// APPEARANCE
+model Appearance {
+  id String @id @default(cuid())
+
+  darkMode      Boolean @default(true)
+  showIcons     Boolean @default(true)
+  compactLayout Boolean @default(false)
+
+  backgroundColor String?
+
+  userId String @unique
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
 
 // AUTH
@@ -68,7 +114,7 @@ model Account {
   @@unique([provider, providerAccountId])
 }
 
-// Session
+// SESSION
 model Session {
   id           String   @id @default(cuid())
   sessionToken String   @unique
